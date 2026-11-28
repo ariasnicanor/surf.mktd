@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// Esta URL ahora muestra la propuesta de Tu Auto San Luis (public/demos/tuauto-sanluis).
-// La demo de Auto Prime sigue en public/demos/autoprime. La ruta solo la enmarca a pantalla completa.
-const DEMO_SRC = "/demos/tuauto-sanluis/";
+// The demo is a self-contained static page in public/demos/autoprime
+// (index.html + assets/). This route only frames it full-screen.
+const DEMO_SRC = "/demos/autoprime/";
 
-const title = "Propuesta — Vitrina Tu Auto San Luis | Surf Co.";
+const title = "Propuesta — Marketplace Auto Prime | Surf Co.";
 const description =
-  "Demo de la vitrina web para Tu Auto, usados seleccionados en San Luis, desarrollada por Surf Co.";
+  "Demo del catálogo marketplace para Auto Prime (Bucaramanga) desarrollado por Surf Co.";
 
 export const Route = createFileRoute("/propuesta_autoprime")({
   head: () => ({
@@ -19,14 +19,14 @@ export const Route = createFileRoute("/propuesta_autoprime")({
       { property: "og:type", content: "website" },
     ],
   }),
-  component: PropuestaTuAuto,
+  component: PropuestaAutoPrime,
 });
 
-function PropuestaTuAuto() {
+function PropuestaAutoPrime() {
   return (
     <iframe
       src={DEMO_SRC}
-      title="Vitrina Tu Auto San Luis (demo)"
+      title="Marketplace Auto Prime (demo)"
       className="fixed inset-0 block h-dvh w-full border-0 bg-[#09090a]"
     />
   );

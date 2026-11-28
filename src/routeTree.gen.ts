@@ -14,6 +14,7 @@ import { Route as PerformanceRouteImport } from './routes/performance'
 import { Route as Propuesta_asistente_IMEMRouteImport } from './routes/propuesta_asistente_IMEM'
 import { Route as Propuesta_autoimperioRouteImport } from './routes/propuesta_autoimperio'
 import { Route as Propuesta_autoprimeRouteImport } from './routes/propuesta_autoprime'
+import { Route as Propuesta_tuautosanluisRouteImport } from './routes/propuesta_tuautosanluis'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -41,6 +42,11 @@ const Propuesta_autoprimeRoute = Propuesta_autoprimeRouteImport.update({
   path: '/propuesta_autoprime',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Propuesta_tuautosanluisRoute = Propuesta_tuautosanluisRouteImport.update({
+  id: '/propuesta_tuautosanluis',
+  path: '/propuesta_tuautosanluis',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -48,6 +54,7 @@ export interface FileRoutesByFullPath {
   '/propuesta_asistente_IMEM': typeof Propuesta_asistente_IMEMRoute
   '/propuesta_autoimperio': typeof Propuesta_autoimperioRoute
   '/propuesta_autoprime': typeof Propuesta_autoprimeRoute
+  '/propuesta_tuautosanluis': typeof Propuesta_tuautosanluisRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -55,6 +62,7 @@ export interface FileRoutesByTo {
   '/propuesta_asistente_IMEM': typeof Propuesta_asistente_IMEMRoute
   '/propuesta_autoimperio': typeof Propuesta_autoimperioRoute
   '/propuesta_autoprime': typeof Propuesta_autoprimeRoute
+  '/propuesta_tuautosanluis': typeof Propuesta_tuautosanluisRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -63,6 +71,7 @@ export interface FileRoutesById {
   '/propuesta_asistente_IMEM': typeof Propuesta_asistente_IMEMRoute
   '/propuesta_autoimperio': typeof Propuesta_autoimperioRoute
   '/propuesta_autoprime': typeof Propuesta_autoprimeRoute
+  '/propuesta_tuautosanluis': typeof Propuesta_tuautosanluisRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -72,6 +81,7 @@ export interface FileRouteTypes {
     | '/propuesta_asistente_IMEM'
     | '/propuesta_autoimperio'
     | '/propuesta_autoprime'
+    | '/propuesta_tuautosanluis'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -79,6 +89,7 @@ export interface FileRouteTypes {
     | '/propuesta_asistente_IMEM'
     | '/propuesta_autoimperio'
     | '/propuesta_autoprime'
+    | '/propuesta_tuautosanluis'
   id:
     | '__root__'
     | '/'
@@ -86,6 +97,7 @@ export interface FileRouteTypes {
     | '/propuesta_asistente_IMEM'
     | '/propuesta_autoimperio'
     | '/propuesta_autoprime'
+    | '/propuesta_tuautosanluis'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -94,6 +106,7 @@ export interface RootRouteChildren {
   Propuesta_asistente_IMEMRoute: typeof Propuesta_asistente_IMEMRoute
   Propuesta_autoimperioRoute: typeof Propuesta_autoimperioRoute
   Propuesta_autoprimeRoute: typeof Propuesta_autoprimeRoute
+  Propuesta_tuautosanluisRoute: typeof Propuesta_tuautosanluisRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -133,6 +146,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Propuesta_autoprimeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/propuesta_tuautosanluis': {
+      id: '/propuesta_tuautosanluis'
+      path: '/propuesta_tuautosanluis'
+      fullPath: '/propuesta_tuautosanluis'
+      preLoaderRoute: typeof Propuesta_tuautosanluisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -142,6 +162,7 @@ const rootRouteChildren: RootRouteChildren = {
   Propuesta_asistente_IMEMRoute: Propuesta_asistente_IMEMRoute,
   Propuesta_autoimperioRoute: Propuesta_autoimperioRoute,
   Propuesta_autoprimeRoute: Propuesta_autoprimeRoute,
+  Propuesta_tuautosanluisRoute: Propuesta_tuautosanluisRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
