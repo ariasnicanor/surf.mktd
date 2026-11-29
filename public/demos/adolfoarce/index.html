@@ -148,10 +148,10 @@ section{padding:88px 0}
 .brands-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .brand-card{position:relative;overflow:hidden;border-radius:20px;padding:34px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:#121212;isolation:isolate}
 .brand-card::after{content:"";position:absolute;inset:auto -10% -40% 40%;height:120%;border-radius:50%;border:38px solid rgba(255,255,255,.04);z-index:-1}
-.brand-card .bname{font-size:clamp(30px,3.3vw,44px);font-style:italic;font-weight:900;font-stretch:118%;letter-spacing:-.01em;text-transform:uppercase}
-.brand-card.conti .bname{color:var(--conti)}
-.brand-card.dunlop .bname{color:var(--dunlop)}
-.brand-card p{color:#bdbdbd;max-width:380px;margin-top:8px}
+.brand-card .bname{display:block;height:clamp(34px,3.6vw,46px);width:auto;max-width:100%}
+.brand-card.conti .bname{filter:brightness(0) invert(1)}
+.brand-card.dunlop .bname{height:clamp(38px,4vw,52px);border-radius:3px}
+.brand-card p{color:#bdbdbd;max-width:380px;margin-top:18px}
 .lines{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
 .lines button{padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:13px;font-weight:600;color:#eee;transition:background .2s,color .2s,border-color .2s}
 .brand-card.conti .lines button:hover{background:var(--conti);border-color:var(--conti);color:#111}
@@ -828,6 +828,10 @@ $("#popular").addEventListener("click", e => {
 });
 
 /* ================= MARCAS ================= */
+const BRAND_LOGO = {
+  Continental: "https://upload.wikimedia.org/wikipedia/commons/3/3f/Continental_logo.svg",
+  Dunlop: "https://upload.wikimedia.org/wikipedia/commons/7/71/Logo-dunlop.svg",
+};
 const BRAND_COPY = {
   Continental: "Ingeniería alemana con foco en frenado y seguridad. Desde el auto de todos los días hasta la pick-up que sale al campo.",
   Dunlop: "Rendimiento, confort y durabilidad con una relación precio-calidad que rinde. Líneas para auto, SUV y camioneta.",
@@ -836,7 +840,7 @@ $("#brandsGrid").innerHTML = BRANDS.map(b => {
   const lines = LINE_LIST.filter(l => l[0] === b);
   const n = ITEMS.filter(i => i.brand === b).length;
   return `<div class="brand-card ${b === "Dunlop" ? "dunlop" : "conti"} reveal">
-    <div><div class="bname">${b}</div><p>${BRAND_COPY[b]}</p></div>
+    <div><img class="bname" src="${BRAND_LOGO[b]}" alt="${b}" width="512" height="${b === "Dunlop" ? 110 : 95}"><p>${BRAND_COPY[b]}</p></div>
     ${lines.length
       ? `<div><div class="lines">${lines.map(l => `<button data-brand="${b}" data-model="${esc(l[1])}">${esc(l[1])}</button>`).join("")}</div>
     <div class="count">${lines.length} líneas · ${n} medidas</div></div>`
