@@ -153,6 +153,11 @@ section{padding:88px 0}
 .brand-card.dunlop .bname{height:clamp(38px,4vw,52px);border-radius:3px}
 .brand-card p{color:#bdbdbd;max-width:380px;margin-top:18px}
 .lines{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.lines .extra{display:none}
+.brand-card.open .lines .extra{display:inline-block;animation:pop-in .3s var(--ease)}
+@keyframes pop-in{from{opacity:0;transform:translateY(4px)}}
+.lines .more-lines{border-style:dashed;color:#fff;background:rgba(255,255,255,.06)}
+.brand-card .lines .more-lines:hover{background:#fff;border-color:#fff;color:#111}
 .lines button{padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:13px;font-weight:600;color:#eee;transition:background .2s,color .2s,border-color .2s}
 .brand-card.conti .lines button:hover{background:var(--conti);border-color:var(--conti);color:#111}
 .brand-card.dunlop .lines button:hover{background:var(--dunlop);border-color:var(--dunlop);color:#111}
@@ -837,17 +842,27 @@ const BRAND_COPY = {
   Dunlop: "Rendimiento, confort y durabilidad con una relación precio-calidad que rinde. Líneas para auto, SUV y camioneta.",
 };
 $("#brandsGrid").innerHTML = BRANDS.map(b => {
-  const lines = LINE_LIST.filter(l => l[0] === b);
+  // líneas ordenadas por cantidad de medidas: se muestran las 4 más comunes y el resto con "+ N líneas"
+  const perLine = m => ITEMS.filter(i => i.brand === b && i.model === m).length;
+  const lines = LINE_LIST.filter(l => l[0] === b).sort((x, y) => perLine(y[1]) - perLine(x[1]) || x[1].localeCompare(y[1]));
+  const TOP = 4, extra = lines.length - TOP;
   const n = ITEMS.filter(i => i.brand === b).length;
   return `<div class="brand-card ${b === "Dunlop" ? "dunlop" : "conti"} reveal">
     <div><img class="bname" src="${BRAND_LOGO[b]}" alt="${b}" width="512" height="${b === "Dunlop" ? 110 : 95}"><p>${BRAND_COPY[b]}</p></div>
     ${lines.length
-      ? `<div><div class="lines">${lines.map(l => `<button data-brand="${b}" data-model="${esc(l[1])}">${esc(l[1])}</button>`).join("")}</div>
+      ? `<div><div class="lines">${lines.map((l, k) => `<button data-brand="${b}" data-model="${esc(l[1])}"${k >= TOP ? ' class="extra"' : ""}>${esc(l[1])}</button>`).join("")}${extra > 0 ? `<button class="more-lines" aria-expanded="false" data-more="+ ${extra} líneas">+ ${extra} líneas</button>` : ""}</div>
     <div class="count">${lines.length} líneas · ${n} medidas</div></div>`
       : `<div><a class="btn brand-cta" target="_blank" rel="noopener" href="${waLink(`¡Hola ${NEGOCIO}! Quiero consultar por cubiertas ${b}. Mi medida es: `)}">${waIco}Consultar medidas ${b}</a>
     <div class="count">Catálogo online próximamente</div></div>`}</div>`;
 }).join("");
 $("#brandsGrid").addEventListener("click", e => {
+  const more = e.target.closest(".more-lines");
+  if (more) {
+    const open = more.closest(".brand-card").classList.toggle("open");
+    more.setAttribute("aria-expanded", open);
+    more.textContent = open ? "Ver menos" : more.dataset.more;
+    return;
+  }
   const b = e.target.closest("button[data-model]"); if (!b) return;
   clearAll(); st.q = b.dataset.model; $("#q").value = b.dataset.model; render(); goCatalog();
 });
