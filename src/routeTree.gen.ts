@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PerformanceRouteImport } from './routes/performance'
 import { Route as Propuesta_adolfoarceRouteImport } from './routes/propuesta_adolfoarce'
 import { Route as Propuesta_damiantaraziRouteImport } from './routes/propuesta_damiantarazi'
+import { Route as Propuesta_girosautomotoresRouteImport } from './routes/propuesta_girosautomotores'
 import { Route as Propuesta_lcmotorsRouteImport } from './routes/propuesta_lcmotors'
 import { Route as Propuesta_tuautosanluisRouteImport } from './routes/propuesta_tuautosanluis'
 
@@ -36,6 +37,12 @@ const Propuesta_damiantaraziRoute = Propuesta_damiantaraziRouteImport.update({
   path: '/propuesta_damiantarazi',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Propuesta_girosautomotoresRoute =
+  Propuesta_girosautomotoresRouteImport.update({
+    id: '/propuesta_girosautomotores',
+    path: '/propuesta_girosautomotores',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const Propuesta_lcmotorsRoute = Propuesta_lcmotorsRouteImport.update({
   id: '/propuesta_lcmotors',
   path: '/propuesta_lcmotors',
@@ -52,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/performance': typeof PerformanceRoute
   '/propuesta_adolfoarce': typeof Propuesta_adolfoarceRoute
   '/propuesta_damiantarazi': typeof Propuesta_damiantaraziRoute
+  '/propuesta_girosautomotores': typeof Propuesta_girosautomotoresRoute
   '/propuesta_lcmotors': typeof Propuesta_lcmotorsRoute
   '/propuesta_tuautosanluis': typeof Propuesta_tuautosanluisRoute
 }
@@ -60,6 +68,7 @@ export interface FileRoutesByTo {
   '/performance': typeof PerformanceRoute
   '/propuesta_adolfoarce': typeof Propuesta_adolfoarceRoute
   '/propuesta_damiantarazi': typeof Propuesta_damiantaraziRoute
+  '/propuesta_girosautomotores': typeof Propuesta_girosautomotoresRoute
   '/propuesta_lcmotors': typeof Propuesta_lcmotorsRoute
   '/propuesta_tuautosanluis': typeof Propuesta_tuautosanluisRoute
 }
@@ -69,6 +78,7 @@ export interface FileRoutesById {
   '/performance': typeof PerformanceRoute
   '/propuesta_adolfoarce': typeof Propuesta_adolfoarceRoute
   '/propuesta_damiantarazi': typeof Propuesta_damiantaraziRoute
+  '/propuesta_girosautomotores': typeof Propuesta_girosautomotoresRoute
   '/propuesta_lcmotors': typeof Propuesta_lcmotorsRoute
   '/propuesta_tuautosanluis': typeof Propuesta_tuautosanluisRoute
 }
@@ -79,6 +89,7 @@ export interface FileRouteTypes {
     | '/performance'
     | '/propuesta_adolfoarce'
     | '/propuesta_damiantarazi'
+    | '/propuesta_girosautomotores'
     | '/propuesta_lcmotors'
     | '/propuesta_tuautosanluis'
   fileRoutesByTo: FileRoutesByTo
@@ -87,6 +98,7 @@ export interface FileRouteTypes {
     | '/performance'
     | '/propuesta_adolfoarce'
     | '/propuesta_damiantarazi'
+    | '/propuesta_girosautomotores'
     | '/propuesta_lcmotors'
     | '/propuesta_tuautosanluis'
   id:
@@ -95,6 +107,7 @@ export interface FileRouteTypes {
     | '/performance'
     | '/propuesta_adolfoarce'
     | '/propuesta_damiantarazi'
+    | '/propuesta_girosautomotores'
     | '/propuesta_lcmotors'
     | '/propuesta_tuautosanluis'
   fileRoutesById: FileRoutesById
@@ -104,6 +117,7 @@ export interface RootRouteChildren {
   PerformanceRoute: typeof PerformanceRoute
   Propuesta_adolfoarceRoute: typeof Propuesta_adolfoarceRoute
   Propuesta_damiantaraziRoute: typeof Propuesta_damiantaraziRoute
+  Propuesta_girosautomotoresRoute: typeof Propuesta_girosautomotoresRoute
   Propuesta_lcmotorsRoute: typeof Propuesta_lcmotorsRoute
   Propuesta_tuautosanluisRoute: typeof Propuesta_tuautosanluisRoute
 }
@@ -138,6 +152,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Propuesta_damiantaraziRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/propuesta_girosautomotores': {
+      id: '/propuesta_girosautomotores'
+      path: '/propuesta_girosautomotores'
+      fullPath: '/propuesta_girosautomotores'
+      preLoaderRoute: typeof Propuesta_girosautomotoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/propuesta_lcmotors': {
       id: '/propuesta_lcmotors'
       path: '/propuesta_lcmotors'
@@ -160,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   PerformanceRoute: PerformanceRoute,
   Propuesta_adolfoarceRoute: Propuesta_adolfoarceRoute,
   Propuesta_damiantaraziRoute: Propuesta_damiantaraziRoute,
+  Propuesta_girosautomotoresRoute: Propuesta_girosautomotoresRoute,
   Propuesta_lcmotorsRoute: Propuesta_lcmotorsRoute,
   Propuesta_tuautosanluisRoute: Propuesta_tuautosanluisRoute,
 }
