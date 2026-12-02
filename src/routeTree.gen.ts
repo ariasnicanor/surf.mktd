@@ -16,6 +16,7 @@ import { Route as Propuesta_damiantaraziRouteImport } from './routes/propuesta_d
 import { Route as Propuesta_girosautomotoresRouteImport } from './routes/propuesta_girosautomotores'
 import { Route as Propuesta_lcmotorsRouteImport } from './routes/propuesta_lcmotors'
 import { Route as Propuesta_tuautosanluisRouteImport } from './routes/propuesta_tuautosanluis'
+import { Route as Propuesta_vaautomotoresRouteImport } from './routes/propuesta_vaautomotores'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -53,6 +54,11 @@ const Propuesta_tuautosanluisRoute = Propuesta_tuautosanluisRouteImport.update({
   path: '/propuesta_tuautosanluis',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Propuesta_vaautomotoresRoute = Propuesta_vaautomotoresRouteImport.update({
+  id: '/propuesta_vaautomotores',
+  path: '/propuesta_vaautomotores',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -62,6 +68,7 @@ export interface FileRoutesByFullPath {
   '/propuesta_girosautomotores': typeof Propuesta_girosautomotoresRoute
   '/propuesta_lcmotors': typeof Propuesta_lcmotorsRoute
   '/propuesta_tuautosanluis': typeof Propuesta_tuautosanluisRoute
+  '/propuesta_vaautomotores': typeof Propuesta_vaautomotoresRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -71,6 +78,7 @@ export interface FileRoutesByTo {
   '/propuesta_girosautomotores': typeof Propuesta_girosautomotoresRoute
   '/propuesta_lcmotors': typeof Propuesta_lcmotorsRoute
   '/propuesta_tuautosanluis': typeof Propuesta_tuautosanluisRoute
+  '/propuesta_vaautomotores': typeof Propuesta_vaautomotoresRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -81,6 +89,7 @@ export interface FileRoutesById {
   '/propuesta_girosautomotores': typeof Propuesta_girosautomotoresRoute
   '/propuesta_lcmotors': typeof Propuesta_lcmotorsRoute
   '/propuesta_tuautosanluis': typeof Propuesta_tuautosanluisRoute
+  '/propuesta_vaautomotores': typeof Propuesta_vaautomotoresRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -92,6 +101,7 @@ export interface FileRouteTypes {
     | '/propuesta_girosautomotores'
     | '/propuesta_lcmotors'
     | '/propuesta_tuautosanluis'
+    | '/propuesta_vaautomotores'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -101,6 +111,7 @@ export interface FileRouteTypes {
     | '/propuesta_girosautomotores'
     | '/propuesta_lcmotors'
     | '/propuesta_tuautosanluis'
+    | '/propuesta_vaautomotores'
   id:
     | '__root__'
     | '/'
@@ -110,6 +121,7 @@ export interface FileRouteTypes {
     | '/propuesta_girosautomotores'
     | '/propuesta_lcmotors'
     | '/propuesta_tuautosanluis'
+    | '/propuesta_vaautomotores'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -120,6 +132,7 @@ export interface RootRouteChildren {
   Propuesta_girosautomotoresRoute: typeof Propuesta_girosautomotoresRoute
   Propuesta_lcmotorsRoute: typeof Propuesta_lcmotorsRoute
   Propuesta_tuautosanluisRoute: typeof Propuesta_tuautosanluisRoute
+  Propuesta_vaautomotoresRoute: typeof Propuesta_vaautomotoresRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -173,6 +186,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Propuesta_tuautosanluisRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/propuesta_vaautomotores': {
+      id: '/propuesta_vaautomotores'
+      path: '/propuesta_vaautomotores'
+      fullPath: '/propuesta_vaautomotores'
+      preLoaderRoute: typeof Propuesta_vaautomotoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -184,6 +204,7 @@ const rootRouteChildren: RootRouteChildren = {
   Propuesta_girosautomotoresRoute: Propuesta_girosautomotoresRoute,
   Propuesta_lcmotorsRoute: Propuesta_lcmotorsRoute,
   Propuesta_tuautosanluisRoute: Propuesta_tuautosanluisRoute,
+  Propuesta_vaautomotoresRoute: Propuesta_vaautomotoresRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
