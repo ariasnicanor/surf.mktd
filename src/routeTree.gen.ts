@@ -17,6 +17,7 @@ import { Route as Propuesta_habitathomeRouteImport } from './routes/propuesta_ha
 import { Route as Propuesta_lcmotorsRouteImport } from './routes/propuesta_lcmotors'
 import { Route as Propuesta_tuautosanluisRouteImport } from './routes/propuesta_tuautosanluis'
 import { Route as Propuesta_vaautomotoresRouteImport } from './routes/propuesta_vaautomotores'
+import { Route as WebRouteImport } from './routes/web'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +59,11 @@ const Propuesta_vaautomotoresRoute = Propuesta_vaautomotoresRouteImport.update({
   path: '/propuesta_vaautomotores',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WebRoute = WebRouteImport.update({
+  id: '/web',
+  path: '/web',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/propuesta_lcmotors': typeof Propuesta_lcmotorsRoute
   '/propuesta_tuautosanluis': typeof Propuesta_tuautosanluisRoute
   '/propuesta_vaautomotores': typeof Propuesta_vaautomotoresRoute
+  '/web': typeof WebRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/propuesta_lcmotors': typeof Propuesta_lcmotorsRoute
   '/propuesta_tuautosanluis': typeof Propuesta_tuautosanluisRoute
   '/propuesta_vaautomotores': typeof Propuesta_vaautomotoresRoute
+  '/web': typeof WebRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +97,7 @@ export interface FileRoutesById {
   '/propuesta_lcmotors': typeof Propuesta_lcmotorsRoute
   '/propuesta_tuautosanluis': typeof Propuesta_tuautosanluisRoute
   '/propuesta_vaautomotores': typeof Propuesta_vaautomotoresRoute
+  '/web': typeof WebRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/propuesta_lcmotors'
     | '/propuesta_tuautosanluis'
     | '/propuesta_vaautomotores'
+    | '/web'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/propuesta_lcmotors'
     | '/propuesta_tuautosanluis'
     | '/propuesta_vaautomotores'
+    | '/web'
   id:
     | '__root__'
     | '/'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/propuesta_lcmotors'
     | '/propuesta_tuautosanluis'
     | '/propuesta_vaautomotores'
+    | '/web'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +144,7 @@ export interface RootRouteChildren {
   Propuesta_lcmotorsRoute: typeof Propuesta_lcmotorsRoute
   Propuesta_tuautosanluisRoute: typeof Propuesta_tuautosanluisRoute
   Propuesta_vaautomotoresRoute: typeof Propuesta_vaautomotoresRoute
+  WebRoute: typeof WebRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +205,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Propuesta_vaautomotoresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/web': {
+      id: '/web'
+      path: '/web'
+      fullPath: '/web'
+      preLoaderRoute: typeof WebRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -204,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   Propuesta_lcmotorsRoute: Propuesta_lcmotorsRoute,
   Propuesta_tuautosanluisRoute: Propuesta_tuautosanluisRoute,
   Propuesta_vaautomotoresRoute: Propuesta_vaautomotoresRoute,
+  WebRoute: WebRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
