@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mateate · Mates, termos y bombillas</title>
+  <meta name="description" content="Catálogo de Mateate: mates, termos, bombillas y combos para regalar. Armá tu pedido y mandalo por WhatsApp.">
+  <meta name="theme-color" content="#203b35">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css?v=3">
+</head>
+<body>
+
+  <div class="cinta" aria-label="Novedades">
+    <div class="cinta-pista" id="cinta"></div>
+  </div>
+
+  <header class="cabecera">
+    <a href="#inicio" class="marca" aria-label="Mateate, inicio">
+      <img src="assets/wordmark-blanco.png" alt="Mateate" width="46" height="52">
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#como-comprar">Cómo comprar</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <button class="btn-pedido" id="abrirPedido" aria-label="Ver mi pedido">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+      <span>Mi pedido</span>
+      <b class="contador" id="contador" hidden>0</b>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-texto">
+        <p class="manuscrita">para cada ronda</p>
+        <h1>Mates, termos y bombillas que dan ganas de cebar.</h1>
+        <p class="bajada">Elegí lo que te gusta, armá tu pedido y nos lo mandás por WhatsApp. Te respondemos con el envío y la forma de pago.</p>
+        <div class="hero-acciones">
+          <a href="#catalogo" class="btn btn-claro">Ver catálogo</a>
+          <a href="#" class="btn btn-linea" id="heroWa">Escribinos</a>
+        </div>
+      </div>
+      <div class="hero-logo">
+        <img src="assets/logo-blanco.png" alt="" width="520" height="520">
+      </div>
+    </section>
+
+    <section class="categorias-rapidas" aria-label="Categorías">
+      <div class="contenedor" id="tarjetasCat"></div>
+    </section>
+
+    <section class="catalogo" id="catalogo">
+      <div class="contenedor">
+        <div class="catalogo-cabeza">
+          <div>
+            <p class="manuscrita oscura">el catálogo</p>
+            <h2>Todo para el mate</h2>
+          </div>
+          <p class="aviso-precios" id="avisoPrecios" hidden></p>
+        </div>
+
+        <div class="filtros">
+          <div class="chips" id="chips" role="tablist" aria-label="Filtrar por categoría"></div>
+          <div class="filtros-der">
+            <label class="buscador">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+              <input type="search" id="buscar" placeholder="Buscar: termo, alpaca, mochila…" aria-label="Buscar productos">
+            </label>
+            <select id="orden" aria-label="Ordenar">
+              <option value="destacados">Destacados</option>
+              <option value="menor">Menor precio</option>
+              <option value="mayor">Mayor precio</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grilla" id="grilla"></div>
+        <p class="vacio" id="vacio" hidden>No encontramos nada con esa búsqueda. Probá con otra palabra o <a href="#" id="vacioWa">preguntanos por WhatsApp</a>.</p>
+      </div>
+    </section>
+
+    <section class="regalo">
+      <div class="contenedor regalo-caja">
+        <img class="regalo-rama" src="assets/rama-blanco.png" alt="" width="205" height="365">
+        <div class="regalo-texto">
+          <p class="manuscrita">¿es para regalar?</p>
+          <h2>Te ayudamos a elegir el regalo.</h2>
+          <p>Contanos para quién es y cuánto querés gastar, y te recomendamos el mate, el set o el combo ideal.</p>
+          <a href="#" class="btn btn-claro" id="regaloWa">Armar un regalo</a>
+        </div>
+        <div class="regalo-fotos" id="regaloFotos" aria-label="Ideas para regalar"></div>
+      </div>
+    </section>
+
+    <section class="como" id="como-comprar">
+      <div class="contenedor">
+        <p class="manuscrita oscura">así de fácil</p>
+        <h2>Cómo comprar</h2>
+        <ol class="pasos">
+          <li><span>1</span><h3>Elegí</h3><p>Sumá a tu pedido los productos que quieras, con el color o modelo.</p></li>
+          <li><span>2</span><h3>Mandá el pedido</h3><p>Tocá «Enviar por WhatsApp»: el mensaje va armado con todo el detalle.</p></li>
+          <li><span>3</span><h3>Coordinamos</h3><p>Te confirmamos stock, envío o retiro y cómo pagar. Listo para cebar.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="preguntas" id="preguntas">
+      <div class="contenedor angosto">
+        <h2>Preguntas frecuentes</h2>
+        <details><summary>¿Dónde están? ¿Hacen envíos?</summary><p>Estamos en San Luis. Escribinos por WhatsApp y coordinamos la entrega o el envío según tu zona.</p></details>
+        <details><summary>¿Cómo pago?</summary><p>Cuando confirmamos el stock de tu pedido te pasamos las formas de pago.</p></details>
+        <details><summary>¿Hay que curar el mate?</summary><p>Los de calabaza o madera, sí: llenalo con yerba usada húmeda, dejalo 24 horas, sacala, raspá suave el interior y repetí una vez más. Los de acero y cerámica no necesitan curado.</p></details>
+        <details><summary>¿Los colores son como en la foto?</summary><p>Pueden variar un poco según la pantalla y la partida. Si buscás un tono en particular, preguntanos y te mandamos más fotos.</p></details>
+        <details><summary>¿Cómo sé si hay stock?</summary><p>Te lo confirmamos por WhatsApp apenas nos mandás el pedido. Lo que figura «Sin stock» lo podés consultar igual para saber cuándo vuelve.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-caja">
+      <img src="assets/logo-blanco.png" alt="Mateate" width="120" height="120">
+      <div class="pie-datos" id="pieDatos"></div>
+      <p class="pie-chico">© <span id="anio"></span> Mateate</p>
+    </div>
+  </footer>
+
+  <!-- Detalle de producto -->
+  <dialog class="detalle" id="detalle" aria-labelledby="detalleNombre">
+    <button class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+    <div class="detalle-caja">
+      <div class="detalle-img" id="detalleImg"></div>
+      <div class="detalle-info">
+        <p class="etiqueta" id="detalleCat"></p>
+        <h3 id="detalleNombre"></h3>
+        <p class="precio grande" id="detallePrecio"></p>
+        <p id="detalleDesc"></p>
+        <div class="variantes" id="detalleVar"></div>
+        <div class="cantidad-fila">
+          <div class="cantidad">
+            <button type="button" id="detMenos" aria-label="Uno menos">−</button>
+            <output id="detCant">1</output>
+            <button type="button" id="detMas" aria-label="Uno más">+</button>
+          </div>
+          <button class="btn btn-verde" id="detAgregar">Agregar al pedido</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Pedido -->
+  <div class="velo" id="velo" hidden></div>
+  <aside class="pedido" id="pedido" aria-label="Mi pedido" aria-hidden="true">
+    <div class="pedido-cabeza">
+      <h3>Mi pedido</h3>
+      <button class="cerrar" id="cerrarPedido" aria-label="Cerrar pedido">×</button>
+    </div>
+    <div class="pedido-lista" id="pedidoLista"></div>
+    <div class="pedido-pie" id="pedidoPie">
+      <label class="campo">Tu nombre
+        <input type="text" id="cliNombre" autocomplete="name" placeholder="Opcional">
+      </label>
+      <fieldset class="entrega">
+        <legend>Entrega</legend>
+        <label><input type="radio" name="entrega" value="Envío a domicilio" checked> Envío</label>
+        <label><input type="radio" name="entrega" value="Retiro" > Retiro</label>
+      </fieldset>
+      <div class="total"><span>Total</span><b id="total">$0</b></div>
+      <p class="nota-envio">El envío se calcula aparte, según la zona.</p>
+      <button class="btn btn-wa" id="enviarWa">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a4 4 0 0 1-2.3-2.3l.8-1-1-2L9.5 8Z"/></svg>
+        Enviar pedido por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="datos.js?v=3"></script>
+  <script src="fotos.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>

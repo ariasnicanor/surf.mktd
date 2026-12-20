@@ -15,6 +15,7 @@ import { Route as Propuesta_adolfoarceRouteImport } from './routes/propuesta_ado
 import { Route as Propuesta_damiantaraziRouteImport } from './routes/propuesta_damiantarazi'
 import { Route as Propuesta_habitathomeRouteImport } from './routes/propuesta_habitathome'
 import { Route as Propuesta_lcmotorsRouteImport } from './routes/propuesta_lcmotors'
+import { Route as Propuesta_mateateRouteImport } from './routes/propuesta_mateate'
 import { Route as Propuesta_tuautosanluisRouteImport } from './routes/propuesta_tuautosanluis'
 import { Route as Propuesta_vaautomotoresRouteImport } from './routes/propuesta_vaautomotores'
 import { Route as WebRouteImport } from './routes/web'
@@ -49,6 +50,11 @@ const Propuesta_lcmotorsRoute = Propuesta_lcmotorsRouteImport.update({
   path: '/propuesta_lcmotors',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Propuesta_mateateRoute = Propuesta_mateateRouteImport.update({
+  id: '/propuesta_mateate',
+  path: '/propuesta_mateate',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Propuesta_tuautosanluisRoute = Propuesta_tuautosanluisRouteImport.update({
   id: '/propuesta_tuautosanluis',
   path: '/propuesta_tuautosanluis',
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/propuesta_damiantarazi': typeof Propuesta_damiantaraziRoute
   '/propuesta_habitathome': typeof Propuesta_habitathomeRoute
   '/propuesta_lcmotors': typeof Propuesta_lcmotorsRoute
+  '/propuesta_mateate': typeof Propuesta_mateateRoute
   '/propuesta_tuautosanluis': typeof Propuesta_tuautosanluisRoute
   '/propuesta_vaautomotores': typeof Propuesta_vaautomotoresRoute
   '/web': typeof WebRoute
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/propuesta_damiantarazi': typeof Propuesta_damiantaraziRoute
   '/propuesta_habitathome': typeof Propuesta_habitathomeRoute
   '/propuesta_lcmotors': typeof Propuesta_lcmotorsRoute
+  '/propuesta_mateate': typeof Propuesta_mateateRoute
   '/propuesta_tuautosanluis': typeof Propuesta_tuautosanluisRoute
   '/propuesta_vaautomotores': typeof Propuesta_vaautomotoresRoute
   '/web': typeof WebRoute
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/propuesta_damiantarazi': typeof Propuesta_damiantaraziRoute
   '/propuesta_habitathome': typeof Propuesta_habitathomeRoute
   '/propuesta_lcmotors': typeof Propuesta_lcmotorsRoute
+  '/propuesta_mateate': typeof Propuesta_mateateRoute
   '/propuesta_tuautosanluis': typeof Propuesta_tuautosanluisRoute
   '/propuesta_vaautomotores': typeof Propuesta_vaautomotoresRoute
   '/web': typeof WebRoute
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/propuesta_damiantarazi'
     | '/propuesta_habitathome'
     | '/propuesta_lcmotors'
+    | '/propuesta_mateate'
     | '/propuesta_tuautosanluis'
     | '/propuesta_vaautomotores'
     | '/web'
@@ -119,6 +129,7 @@ export interface FileRouteTypes {
     | '/propuesta_damiantarazi'
     | '/propuesta_habitathome'
     | '/propuesta_lcmotors'
+    | '/propuesta_mateate'
     | '/propuesta_tuautosanluis'
     | '/propuesta_vaautomotores'
     | '/web'
@@ -130,6 +141,7 @@ export interface FileRouteTypes {
     | '/propuesta_damiantarazi'
     | '/propuesta_habitathome'
     | '/propuesta_lcmotors'
+    | '/propuesta_mateate'
     | '/propuesta_tuautosanluis'
     | '/propuesta_vaautomotores'
     | '/web'
@@ -142,6 +154,7 @@ export interface RootRouteChildren {
   Propuesta_damiantaraziRoute: typeof Propuesta_damiantaraziRoute
   Propuesta_habitathomeRoute: typeof Propuesta_habitathomeRoute
   Propuesta_lcmotorsRoute: typeof Propuesta_lcmotorsRoute
+  Propuesta_mateateRoute: typeof Propuesta_mateateRoute
   Propuesta_tuautosanluisRoute: typeof Propuesta_tuautosanluisRoute
   Propuesta_vaautomotoresRoute: typeof Propuesta_vaautomotoresRoute
   WebRoute: typeof WebRoute
@@ -191,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Propuesta_lcmotorsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/propuesta_mateate': {
+      id: '/propuesta_mateate'
+      path: '/propuesta_mateate'
+      fullPath: '/propuesta_mateate'
+      preLoaderRoute: typeof Propuesta_mateateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/propuesta_tuautosanluis': {
       id: '/propuesta_tuautosanluis'
       path: '/propuesta_tuautosanluis'
@@ -222,6 +242,7 @@ const rootRouteChildren: RootRouteChildren = {
   Propuesta_damiantaraziRoute: Propuesta_damiantaraziRoute,
   Propuesta_habitathomeRoute: Propuesta_habitathomeRoute,
   Propuesta_lcmotorsRoute: Propuesta_lcmotorsRoute,
+  Propuesta_mateateRoute: Propuesta_mateateRoute,
   Propuesta_tuautosanluisRoute: Propuesta_tuautosanluisRoute,
   Propuesta_vaautomotoresRoute: Propuesta_vaautomotoresRoute,
   WebRoute: WebRoute,
