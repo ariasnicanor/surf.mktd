@@ -1,8 +1,8 @@
-import { useState } from "react";
 import { z } from "zod";
 import { Reveal } from "@/components/site/Reveal";
 import { MessageCircle, ArrowUpRight, Check } from "lucide-react";
 import { toast } from "sonner";
+import { formatLead, openWhatsapp, whatsappLink } from "@/lib/contact";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Ingresá tu nombre").max(100),
@@ -19,8 +19,6 @@ const budgets = ["Todavía no invierto en publicidad", "Hasta $300.000 por mes",
 const perks = ["Revisión de tus cuentas y campañas actuales", "Propuesta de plataformas y estrategia", "Te responde una persona, no un bot"];
 
 export function PerfContact() {
-  const [loading, setLoading] = useState(false);
-
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -31,12 +29,19 @@ export function PerfContact() {
       toast.error(parsed.error.issues[0].message);
       return;
     }
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      toast.success("¡Recibimos tu consulta! Te contactamos a la brevedad.");
-      form.reset();
-    }, 700);
+    const d = parsed.data;
+    openWhatsapp(
+      formatLead("Hola Surf, les dejo mi consulta sobre publicidad desde la web.", [
+        ["Nombre", d.name],
+        ["Empresa o marca", d.company],
+        ["WhatsApp", d.whatsapp],
+        ["Email", d.email],
+        ["Objetivo", d.goal],
+        ["Inversión mensual en pauta", d.budget],
+        ["Mensaje", d.message],
+      ]),
+    );
+    toast.success("Te abrimos WhatsApp con tu consulta escrita: solo tocá Enviar.");
   }
 
   return (
@@ -67,7 +72,7 @@ export function PerfContact() {
                   ))}
                 </ul>
 
-                <a href="https://wa.me/" target="_blank" rel="noreferrer" className="mt-10 inline-flex items-center gap-2 rounded-full border border-brand/50 px-5 py-3 text-sm transition-colors hover:bg-brand hover:text-brand-foreground">
+                <a href={whatsappLink("Hola Surf, quería consultar por publicidad.")} target="_blank" rel="noreferrer" className="mt-10 inline-flex items-center gap-2 rounded-full border border-brand/50 px-5 py-3 text-sm transition-colors hover:bg-brand hover:text-brand-foreground">
                   <MessageCircle className="h-4 w-4" /> Hablar por WhatsApp
                 </a>
               </div>
@@ -94,10 +99,10 @@ export function PerfContact() {
                   </div>
                   <div className="sm:col-span-2">
                     <button
-                      disabled={loading}
+                      type="submit"
                       className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-4 text-sm font-medium text-brand-foreground transition-all hover:shadow-brand hover:-translate-y-0.5 disabled:opacity-60 sm:w-auto"
                     >
-                      {loading ? "Enviando..." : "Quiero mi diagnóstico"}
+                      Quiero mi diagnóstico por WhatsApp
                       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </button>
                   </div>

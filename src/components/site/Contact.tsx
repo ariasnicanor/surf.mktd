@@ -1,8 +1,8 @@
-import { useState } from "react";
 import { z } from "zod";
 import { Reveal } from "./Reveal";
-import { Instagram, MessageCircle, Mail, Music2, ArrowUpRight } from "lucide-react";
+import { MessageCircle, Mail, ArrowUpRight } from "lucide-react";
 import { toast } from "sonner";
+import { CONTACT_EMAIL, formatLead, openWhatsapp, whatsappLink } from "@/lib/contact";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Ingresá tu nombre").max(100),
@@ -16,15 +16,11 @@ const schema = z.object({
 const topics = ["Desarrollo de software", "Automatización", "Inteligencia Artificial", "Marketing", "Contenido", "No estoy seguro / Quiero analizar mi empresa"];
 
 const socials = [
-  { icon: Instagram, label: "Instagram", href: "https://instagram.com" },
-  { icon: MessageCircle, label: "WhatsApp", href: "https://wa.me/" },
-  { icon: Music2, label: "TikTok", href: "https://tiktok.com" },
-  { icon: Mail, label: "Email", href: "mailto:hola@surfco.com" },
+  { icon: MessageCircle, label: "WhatsApp", href: whatsappLink("Hola Surf, quería hacerles una consulta.") },
+  { icon: Mail, label: "Email", href: `mailto:${CONTACT_EMAIL}` },
 ];
 
 export function Contact() {
-  const [loading, setLoading] = useState(false);
-
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -35,12 +31,18 @@ export function Contact() {
       toast.error(parsed.error.issues[0].message);
       return;
     }
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      toast.success("¡Mensaje enviado! Te contactamos a la brevedad.");
-      form.reset();
-    }, 700);
+    const d = parsed.data;
+    openWhatsapp(
+      formatLead("Hola Surf, les dejo mi consulta desde la web.", [
+        ["Nombre", d.name],
+        ["Empresa", d.company],
+        ["WhatsApp", d.whatsapp],
+        ["Email", d.email],
+        ["Busco ayuda con", d.topic],
+        ["Mensaje", d.message],
+      ]),
+    );
+    toast.success("Te abrimos WhatsApp con tu consulta escrita: solo tocá Enviar.");
   }
 
   return (
@@ -63,7 +65,7 @@ export function Contact() {
                   </p>
                 </Reveal>
 
-                <a href="https://wa.me/" target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full border border-brand/50 px-5 py-3 text-sm transition-colors hover:bg-brand hover:text-brand-foreground">
+                <a href={whatsappLink("Hola Surf, quería hacerles una consulta.")} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full border border-brand/50 px-5 py-3 text-sm transition-colors hover:bg-brand hover:text-brand-foreground">
                   <MessageCircle className="h-4 w-4" /> Hablar por WhatsApp
                 </a>
                 <div className="mt-10 space-y-3">
@@ -113,10 +115,10 @@ export function Contact() {
                   </div>
                   <div className="sm:col-span-2">
                     <button
-                      disabled={loading}
+                      type="submit"
                       className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-4 text-sm font-medium text-brand-foreground transition-all hover:shadow-brand hover:-translate-y-0.5 disabled:opacity-60 sm:w-auto"
                     >
-                      {loading ? "Enviando..." : "Enviar consulta"}
+                      Enviar por WhatsApp
                       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </button>
                   </div>
