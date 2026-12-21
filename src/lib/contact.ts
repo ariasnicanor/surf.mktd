@@ -1,7 +1,8 @@
 // Datos de contacto de Surf Co. Todos los botones y formularios del sitio usan estos valores.
 // Número en formato internacional para wa.me: 54 + 9 (celular) + código de área sin 0 + número sin 15.
-export const WHATSAPP_NUMBER = "5492664258094";
-export const CONTACT_EMAIL = "hola@surfco.com";
+export const WHATSAPP_NUMBER = "5491131631916";
+export const CONTACT_EMAIL = "surf.mktd@gmail.com";
+export const INSTAGRAM_URL = "https://www.instagram.com/surfcompany.ar/";
 
 export function whatsappLink(text?: string) {
   const base = `https://wa.me/${WHATSAPP_NUMBER}`;

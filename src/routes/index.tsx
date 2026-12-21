@@ -3,6 +3,7 @@ import { MotionConfig } from "motion/react";
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
 import { About } from "@/components/site/About";
+import { Demos } from "@/components/site/Demos";
 import { Services } from "@/components/site/Services";
 import { Method } from "@/components/site/Method";
 import { Ecosystem } from "@/components/site/Ecosystem";
@@ -44,6 +45,7 @@ function Landing() {
         <Navbar />
         <main>
           <Hero />
+          <Demos />
           <About />
           <Services />
           <Method />

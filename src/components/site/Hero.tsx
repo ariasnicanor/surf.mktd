@@ -2,13 +2,13 @@ import { motion } from "motion/react";
 import { ArrowRight, ArrowDown } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 
-const eyebrow = ["Tecnología", "Automatización", "IA", "Marketing"];
+const eyebrow = ["San Luis", "Concesionarias", "Inmobiliarias", "Comercios"];
 const flow = ["Estrategia", "Tecnología", "Automatización", "Crecimiento"];
 const stats = [
   ["+5", "Años acompañando empresas"],
   ["+45", "Clientes y proyectos"],
   ["4", "Áreas de especialización"],
-  ["AR", "Soluciones desde Argentina"],
+  ["SL", "Equipo en San Luis"],
 ];
 
 export function Hero() {
@@ -42,7 +42,7 @@ export function Hero() {
             transition={{ delay: 0.3, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="text-balance text-5xl font-semibold leading-[0.98] tracking-tight sm:text-6xl lg:text-8xl"
           >
-            Tecnología para hacer <span className="brand-text-gradient italic">crecer</span> tu empresa.
+            Que ninguna <span className="brand-text-gradient italic">consulta</span> se te escape.
           </motion.h1>
 
           <motion.p
@@ -51,8 +51,8 @@ export function Hero() {
             transition={{ delay: 0.5, duration: 0.7 }}
             className="mt-8 max-w-2xl text-balance text-lg text-muted-foreground sm:text-xl"
           >
-            Diseñamos sistemas, automatizaciones, soluciones con IA y estrategias digitales para que
-            las empresas trabajen mejor, vendan más y puedan escalar.
+            Catálogo web con tu stock, CRM, WhatsApp ordenado y publicidad, armados por un mismo
+            equipo para concesionarias, inmobiliarias y comercios de San Luis.
           </motion.p>
 
           <motion.div
@@ -65,8 +65,8 @@ export function Hero() {
               Hablemos de tu empresa
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
-            <a href="#soluciones" className="group inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface/40 px-6 py-4 text-sm font-medium backdrop-blur transition-colors hover:bg-surface">
-              Conocé nuestras soluciones
+            <a href="#demos" className="group inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface/40 px-6 py-4 text-sm font-medium backdrop-blur transition-colors hover:bg-surface">
+              Ver demos reales
               <ArrowDown className="h-4 w-4 text-brand transition-transform group-hover:translate-y-0.5" />
             </a>
           </motion.div>

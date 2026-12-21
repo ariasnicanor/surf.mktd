@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { Reveal } from "./Reveal";
-import { MessageCircle, Mail, ArrowUpRight } from "lucide-react";
+import { Instagram, MessageCircle, Mail, ArrowUpRight } from "lucide-react";
 import { toast } from "sonner";
-import { CONTACT_EMAIL, formatLead, openWhatsapp, whatsappLink } from "@/lib/contact";
+import { CONTACT_EMAIL, INSTAGRAM_URL, formatLead, openWhatsapp, whatsappLink } from "@/lib/contact";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Ingresá tu nombre").max(100),
@@ -16,6 +16,7 @@ const schema = z.object({
 const topics = ["Desarrollo de software", "Automatización", "Inteligencia Artificial", "Marketing", "Contenido", "No estoy seguro / Quiero analizar mi empresa"];
 
 const socials = [
+  { icon: Instagram, label: "Instagram", href: INSTAGRAM_URL },
   { icon: MessageCircle, label: "WhatsApp", href: whatsappLink("Hola Surf, quería hacerles una consulta.") },
   { icon: Mail, label: "Email", href: `mailto:${CONTACT_EMAIL}` },
 ];

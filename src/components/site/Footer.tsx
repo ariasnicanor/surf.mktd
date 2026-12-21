@@ -1,8 +1,9 @@
 import logo from "@/assets/logo-white.svg";
-import { MessageCircle, Mail } from "lucide-react";
-import { CONTACT_EMAIL, whatsappLink } from "@/lib/contact";
+import { Instagram, MessageCircle, Mail } from "lucide-react";
+import { CONTACT_EMAIL, INSTAGRAM_URL, whatsappLink } from "@/lib/contact";
 
 const socials = [
+  { icon: Instagram, label: "Instagram", href: INSTAGRAM_URL, external: true },
   { icon: MessageCircle, label: "WhatsApp", href: whatsappLink("Hola Surf, quería hacerles una consulta."), external: true },
   { icon: Mail, label: "Email", href: `mailto:${CONTACT_EMAIL}`, external: false },
 ];
@@ -48,7 +49,7 @@ export function Footer() {
 
           <div className="lg:col-span-3">
             <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
-              Escribinos
+              Seguinos
             </div>
             <div className="mt-6 flex gap-3">
               {socials.map((s) => (

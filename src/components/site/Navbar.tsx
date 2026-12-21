@@ -3,6 +3,7 @@ import logo from "@/assets/logo-white.svg";
 
 const links = [
   { href: "#inicio", label: "Inicio" },
+  { href: "#demos", label: "Demos" },
   { href: "#nosotros", label: "Nosotros" },
   { href: "#soluciones", label: "Soluciones" },
   { href: "#metodo", label: "Método" },
