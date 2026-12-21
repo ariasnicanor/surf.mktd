@@ -97,17 +97,25 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); }
 
 /* ---------- Hero ---------- */
 .hero {
-  background: var(--verde); color: #fff;
-  display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px;
-  padding: 56px max(20px, calc((100% - 1180px) / 2)) 72px;
+  position: relative; background: var(--verde); color: #fff;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px;
+  min-height: min(640px, 82vh);
+  padding: 64px max(20px, calc((100% - 1180px) / 2)) 96px;
   overflow: hidden;
 }
+.hero-texto { position: relative; z-index: 1; }
 .hero h1 { font-size: clamp(2.3rem, 5vw, 3.9rem); max-width: 14ch; }
 .hero .manuscrita { font-size: 2.1rem; }
 .bajada { font-size: 1.1rem; color: #d3dcd8; max-width: 46ch; margin: 22px 0 30px; }
 .hero-acciones { display: flex; gap: 12px; flex-wrap: wrap; }
-.hero-logo { justify-self: center; }
-.hero-logo img { width: min(460px, 100%); height: auto; }
+.hero-foto { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; }
+.hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.hero-foto::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--verde) 0%, rgba(32,59,53,.55) 14%, rgba(32,59,53,0) 38%),
+    linear-gradient(0deg, rgba(32,59,53,.55) 0%, rgba(32,59,53,0) 22%);
+}
 
 /* ---------- Categorías rápidas ---------- */
 .categorias-rapidas { margin-top: -38px; position: relative; z-index: 2; }
@@ -323,11 +331,13 @@ details p { color: var(--gris); margin: 10px 0 0; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 36px; }
-  .hero h1, .bajada { margin-inline: auto; }
-  .hero-acciones { justify-content: center; }
-  .hero-logo { order: -1; }
-  .hero-logo img { width: 240px; }
+  .hero { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: 0; padding: 0 20px 76px; }
+  .hero-foto { order: -1; position: relative; width: auto; height: min(64svh, 560px); margin: 0 -20px; }
+  .hero-foto img { object-position: 50% 45%; }
+  .hero-foto::after { background: linear-gradient(180deg, rgba(32,59,53,0) 50%, rgba(32,59,53,.75) 82%, var(--verde) 100%); }
+  .hero-texto { margin-top: -64px; }
+  .hero h1 { font-size: clamp(2.1rem, 9vw, 2.9rem); }
+  .bajada { font-size: 1rem; margin: 16px 0 24px; }
   .categorias-rapidas .contenedor { grid-auto-columns: 112px; }
   .pasos { grid-template-columns: 1fr; }
   .regalo-caja { grid-template-columns: 1fr; padding: 40px 26px 36px; gap: 30px; }
