@@ -88,14 +88,25 @@
     tAviso = setTimeout(() => el.classList.remove("ver"), 2200);
   }
 
+  /* Íconos de categoría: outline 48×48, trazo 1.6, puntas redondeadas, sin relleno */
+  const ICONOS = {
+    mates: '<ellipse cx="24" cy="17" rx="10" ry="2.6"/><path d="M14 17.4c-3.6 3-5.6 7.4-5.6 12.2 0 7.4 6.8 12.9 15.6 12.9s15.6-5.5 15.6-12.9c0-4.8-2-9.2-5.6-12.2"/><path d="M18 42 17.2 44.2h13.6L30 42"/><path d="M21.5 24.5 29.8 6.2c.5-1.1 1.4-1.7 2.6-1.7H37"/>',
+    bombillas: '<path d="M18 4h3.5C23.2 4 24 4.9 24 6.5V27.5"/><path d="M20.5 27.5h7"/><ellipse cx="24" cy="36" rx="6.5" ry="8"/><path d="M21 32.5h6M20.5 36h7M21 39.5h6"/>',
+    termos: '<rect x="13" y="14" width="22" height="30" rx="4"/><rect x="16" y="4" width="16" height="10" rx="2.5"/><path d="M13 21h22M13 37h22"/><path d="M32 8.5h3.5"/>',
+    botellas: '<rect x="14" y="17" width="20" height="27" rx="5.5"/><path d="M18 17v-3.5h12V17"/><rect x="17" y="7.5" width="14" height="6" rx="2"/><path d="M20 7.5c0-4.6 8-4.6 8 0"/><path d="M14 24h20"/>',
+    vasos: '<rect x="9" y="8" width="24" height="5.5" rx="2.2"/><path d="M10.8 13.5h20.4l-2.4 28c-.1 1.5-1.2 2.5-2.7 2.5h-10.2c-1.5 0-2.6-1-2.7-2.5z"/><path d="M18.5 8V4.5h5"/><path d="M30.8 18.5h5.7c2.3 0 3.5 1.2 3.5 3.5v8c0 2.3-1.2 3.5-3.5 3.5h-6.8"/>',
+    materos: '<rect x="9.5" y="12" width="29" height="32" rx="7"/><path d="M18.5 12V9c0-3 2.5-5 5.5-5s5.5 2 5.5 5v3"/><rect x="15" y="27.5" width="18" height="12" rx="3.5"/><path d="M15 32h18"/><path d="M9.5 21h29"/>',
+    yerba: '<rect x="11" y="9" width="26" height="35" rx="3.5"/><path d="M11 16h26"/><path d="M24 39.5c-6.6-2.8-6.6-12.2 0-17 6.6 4.8 6.6 14.2 0 17z"/><path d="M24 39.5V29"/>',
+    sets: '<rect x="6.5" y="18" width="35" height="9.5" rx="2"/><path d="M9 27.5V42c0 1.3.8 2.2 2.2 2.2h25.6c1.4 0 2.2-.9 2.2-2.2V27.5"/><path d="M24 18v26.2"/><path d="M24 18c-3.3-7.4-12.3-8.1-10.8-2 .7 2.5 6.3 2 10.8 2 4.5 0 10.1.5 10.8-2 1.5-6.1-7.5-5.4-10.8 2z"/>',
+    accesorios: '<path d="M5.6 24.6 20.4 9.8c.5-.5 1.1-.8 1.8-.8H38c1.7 0 3 1.3 3 3v15.8c0 .7-.3 1.3-.8 1.8L25.4 44.2c-1.2 1.2-3 1.2-4.2 0L5.6 28.8c-1.2-1.2-1.2-3 0-4.2z"/><circle cx="32.5" cy="17.5" r="3"/>',
+  };
+  const iconoSvg = (id) => `<svg class="tarjeta-cat-icono" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[id] || ICONOS.accesorios}</svg>`;
+
   /* ---------- Categorías ---------- */
   function armarCategorias() {
     $("#tarjetasCat").innerHTML = CATEGORIAS.map((c) => {
-      const n = PRODUCTOS.filter((p) => p.cat === c.id).length;
-      const p = porId[c.portada];
-      return `<button class="tarjeta-cat" data-cat="${c.id}">
-        <span class="tarjeta-cat-img">${p ? imagen(p, 0, null, "eager") : ""}</span>
-        <span class="tarjeta-cat-nombre">${esc(c.nombre)}</span><small>${n} ${n === 1 ? "producto" : "productos"}</small>
+      return `<button class="tarjeta-cat" data-cat="${c.id}" aria-pressed="${c.id === estado.cat}">
+        ${iconoSvg(c.id)}<span class="tarjeta-cat-nombre">${esc(c.nombre)}</span>
       </button>`;
     }).join("");
     $("#tarjetasCat").addEventListener("click", (e) => {
@@ -116,6 +127,7 @@
   function elegirCat(id) {
     estado.cat = id;
     document.querySelectorAll("#chips .chip").forEach((c) => c.setAttribute("aria-selected", c.dataset.cat === id));
+    document.querySelectorAll("#tarjetasCat .tarjeta-cat").forEach((c) => c.setAttribute("aria-pressed", c.dataset.cat === id));
     pintarGrilla();
   }
 
