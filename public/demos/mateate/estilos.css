@@ -104,7 +104,7 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); }
   overflow: hidden;
 }
 .hero-texto { position: relative; z-index: 1; }
-.hero h1 { font-size: clamp(2.3rem, 5vw, 3.9rem); max-width: 14ch; }
+.hero h1 { font-size: clamp(2.3rem, 4.4vw, 3.6rem); max-width: 17ch; text-wrap: balance; }
 .hero .manuscrita { font-size: 2.1rem; }
 .bajada { font-size: 1.1rem; color: #d3dcd8; max-width: 46ch; margin: 22px 0 30px; }
 .hero-acciones { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -332,12 +332,15 @@ details p { color: var(--gris); margin: 10px 0 0; }
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .hero { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: 0; padding: 0 20px 76px; }
-  .hero-foto { order: -1; position: relative; width: auto; height: min(64svh, 560px); margin: 0 -20px; }
+  .hero-foto { order: -1; position: relative; width: auto; height: min(48svh, 440px); margin: 0 -20px; }
   .hero-foto img { object-position: 50% 45%; }
   .hero-foto::after { background: linear-gradient(180deg, rgba(32,59,53,0) 50%, rgba(32,59,53,.75) 82%, var(--verde) 100%); }
-  .hero-texto { margin-top: -64px; }
-  .hero h1 { font-size: clamp(2.1rem, 9vw, 2.9rem); }
-  .bajada { font-size: 1rem; margin: 16px 0 24px; }
+  .hero-texto { margin-top: -84px; }
+  .hero .manuscrita { font-size: 1.75rem; margin-bottom: 2px; }
+  .hero h1 { font-size: clamp(2rem, 8.6vw, 2.9rem); max-width: 15ch; }
+  .bajada { font-size: 1rem; margin: 12px 0 20px; }
+  .hero-acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero-acciones .btn { padding-inline: 12px; justify-content: center; white-space: nowrap; }
   .categorias-rapidas .contenedor { grid-auto-columns: 112px; }
   .pasos { grid-template-columns: 1fr; }
   .regalo-caja { grid-template-columns: 1fr; padding: 40px 26px 36px; gap: 30px; }
