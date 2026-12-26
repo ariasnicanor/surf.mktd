@@ -117,6 +117,11 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); }
     linear-gradient(0deg, rgba(32,59,53,.55) 0%, rgba(32,59,53,0) 22%);
 }
 
+/* portada de fiestas: imagen con fondo transparente, se muestra entera sobre el verde */
+.hero-foto.fiestas { bottom: 34px; }
+.hero-foto.fiestas img { object-fit: contain; object-position: 50% 50%; padding: 20px; }
+.hero-foto.fiestas::after { content: none; }
+
 /* ---------- Categorías rápidas ---------- */
 .categorias-rapidas { margin-top: -34px; position: relative; z-index: 2; }
 /* carrusel de borde a borde: no depende del ancho del .contenedor */
@@ -346,7 +351,10 @@ details p { color: var(--gris); margin: 10px 0 0; }
   .hero-foto { order: -1; position: relative; width: auto; height: min(48svh, 440px); margin: 0 -20px; }
   .hero-foto img { object-position: 50% 45%; }
   .hero-foto::after { background: linear-gradient(180deg, rgba(32,59,53,0) 50%, rgba(32,59,53,.75) 82%, var(--verde) 100%); }
+  .hero-foto.fiestas { bottom: auto; height: auto; aspect-ratio: 1100 / 940; max-height: 50svh; }
+  .hero-foto.fiestas img { padding: 10px 6px 0; }
   .hero-texto { margin-top: -84px; }
+  .hero:has(.fiestas) .hero-texto { margin-top: 4px; }
   .hero .manuscrita { font-size: 1.75rem; margin-bottom: 2px; }
   .hero h1 { font-size: clamp(2rem, 8.6vw, 2.9rem); max-width: 15ch; }
   .bajada { font-size: 1rem; margin: 12px 0 20px; }
@@ -381,4 +389,8 @@ details p { color: var(--gris); margin: 10px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+/* celulares bajitos: que los botones de la portada entren sin scrollear */
+@media (max-width: 900px) and (max-height: 700px) {
+  .hero-foto.fiestas { max-height: 37svh; }
 }
