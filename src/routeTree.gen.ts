@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CartaRouteImport } from './routes/carta'
 import { Route as PerformanceRouteImport } from './routes/performance'
 import { Route as Propuesta_adolfoarceRouteImport } from './routes/propuesta_adolfoarce'
 import { Route as Propuesta_damiantaraziRouteImport } from './routes/propuesta_damiantarazi'
@@ -23,6 +24,11 @@ import { Route as WebRouteImport } from './routes/web'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartaRoute = CartaRouteImport.update({
+  id: '/carta',
+  path: '/carta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PerformanceRoute = PerformanceRouteImport.update({
@@ -73,6 +79,7 @@ const WebRoute = WebRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/carta': typeof CartaRoute
   '/performance': typeof PerformanceRoute
   '/propuesta_adolfoarce': typeof Propuesta_adolfoarceRoute
   '/propuesta_damiantarazi': typeof Propuesta_damiantaraziRoute
@@ -85,6 +92,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/carta': typeof CartaRoute
   '/performance': typeof PerformanceRoute
   '/propuesta_adolfoarce': typeof Propuesta_adolfoarceRoute
   '/propuesta_damiantarazi': typeof Propuesta_damiantaraziRoute
@@ -98,6 +106,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/carta': typeof CartaRoute
   '/performance': typeof PerformanceRoute
   '/propuesta_adolfoarce': typeof Propuesta_adolfoarceRoute
   '/propuesta_damiantarazi': typeof Propuesta_damiantaraziRoute
@@ -112,6 +121,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/carta'
     | '/performance'
     | '/propuesta_adolfoarce'
     | '/propuesta_damiantarazi'
@@ -124,6 +134,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/carta'
     | '/performance'
     | '/propuesta_adolfoarce'
     | '/propuesta_damiantarazi'
@@ -136,6 +147,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/carta'
     | '/performance'
     | '/propuesta_adolfoarce'
     | '/propuesta_damiantarazi'
@@ -149,6 +161,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CartaRoute: typeof CartaRoute
   PerformanceRoute: typeof PerformanceRoute
   Propuesta_adolfoarceRoute: typeof Propuesta_adolfoarceRoute
   Propuesta_damiantaraziRoute: typeof Propuesta_damiantaraziRoute
@@ -167,6 +180,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carta': {
+      id: '/carta'
+      path: '/carta'
+      fullPath: '/carta'
+      preLoaderRoute: typeof CartaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/performance': {
@@ -237,6 +257,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CartaRoute: CartaRoute,
   PerformanceRoute: PerformanceRoute,
   Propuesta_adolfoarceRoute: Propuesta_adolfoarceRoute,
   Propuesta_damiantaraziRoute: Propuesta_damiantaraziRoute,

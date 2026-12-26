@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenés una carta</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#203b35">
+<link rel="icon" href="logo-surf.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script>/* contenido cifrado: la clave viaja en el link (#...) */ const DATOS = "3/4EXgcTqXuU5mHSPtnNx6aRfsY1pHEREKJ7mjVzXD30OK0BmwtpeB5BVuIDmz5WPIAnu7J9mOMPN1Cu0g2TtRLsiKyKHmb86ccOL8ZcBeV5n8pGPCn0QwS39WWsFF1jsEBtDQZRv7iMCqeEGD7aAs6cwz8Vk38J3dC0h0pQqyV5ukWlorjltObq777ydPyVoPG4O9hTEYR9xs4D9c02xAtn6vNumnk3C42WtcAdaSPlabTWXe+Cu0V+z2Tg3KLcLJrqUXLWMkb9udo1AaIPlaAFjb20E0T3K/rR2+3tFNbxc2faWColXBq72ZH2s4eAFhd+R/c2JghuZwhwIymDb8Kxi8mS2iOYKm3tbOHnVPibcpIFUSuNY67YV3zXLnddL2+4Jc4qHyPilk/ukwjLjnVf36c8yWyeD8BwfS87qA7A4JzwVSyXFQuIVlYlozYZ/vafQ4EclksFHhf97tfaip14oai2L07GWCdU0pLrMWg+zB8bKUU45hKaunhTfkRRF9L+Y20eXAr6p0GZArlDplhU2zxTNIxrZ1D0nX6/q9I3is78RaCqlKU9GOvs9gElD8a2iiDElrcqwJ4dWDllmwZzS02O6ecWAW+iasPff0qJP/7V8mh6dLj3LV9s2XV+T+UEKoTc8arQmDr2/+0wKvyCJOTIz/iYrPI8Iy/Rdzb2hdUDk1HBORtWBIBJswkh1NBnQmfTWxJ5eVECfJxlZYhbUWpCM6ErkFOKhSlvBDu5hhkZCFElRj+CSUunfUP5N8elqDt0Dh+W9dVHXpK8PAEnoANB2EhB59uwdsZWWdajBRd7La/Fvm6ey7KjoRySA3WiSqfDkrKmSeGknIa03SOlkX+r1VnS5cKhxFDv9+kZtOsT88tm89nJPxvBN4fKIc81GDq+Vm8+XWBo2Eh6MLxncKtuGmkmCg+YW7yIDvQiBifF2nM20zAUoRq1Gyut1+PHGebVJorZ176Gp682eiv6rqHsC/7bYEkkpfi+Lhdv4eHdzc7oojmbAegpWN8+HSpW5e7v8u5CFpbXJEDySS4RzhOcVw3vHLmLhCCJR0byFaaLjTinPsV6EorLQmAk6RvKN9MmptkXFqmGfuU6s0k/+P5Qva2aINYmEv1+R8DtwXTVHJVLOudHjRKsUqobQ/NvqXWBErs97Z6CZ2+3zu4yvr+GvF+uKrMaTMjOKfuFBooihw776Qd3QGSOFUmdekrajQY9k6iXyu+dzXxxoJ3Cy+x6BS4WicWnQgIUVbbOs70eqSLqcr2JtgmKlDk=";</script>
+<style>
+:root{--verde:#203b35;--verde-2:#2e4742;--crema:#f3eee3;--papel:#fbf7ec;--tinta:#22332e;--cuero:#a5713f;--lacre:#8f2025;
+  --kraft:#e2cfaa;--kraft-2:#d8c298;--kraft-3:#cbb285;
+  --out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);
+  --w:min(84vw,430px,62svh);--h:calc(var(--w)*.66);--top:calc(50svh - var(--h)*.42)}
+*{box-sizing:border-box}
+html{background:var(--verde);scrollbar-gutter:stable}
+body{margin:0;min-height:100svh;color:var(--crema);font-family:"DM Sans",system-ui,sans-serif;overflow-x:hidden;
+  background:radial-gradient(90% 60% at 50% 46%,#35574d 0%,#264640 45%,var(--verde) 100%) fixed}
+body.cerrada,body.abriendo{overflow:hidden}
+.pieza{position:fixed;left:50%;top:var(--top);width:var(--w);height:var(--h);margin-left:calc(var(--w)/-2)}
+.pieza svg{display:block;width:100%;height:100%;overflow:visible}
+.atras{z-index:1;filter:drop-shadow(0 26px 30px rgba(6,16,13,.45))}
+.bolsillo{z-index:3;pointer-events:none}
+.solapa{z-index:4;height:calc(var(--h)*.655);perspective:1100px;pointer-events:none}
+.solapa-giro{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .25s var(--out)}
+.cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cara.dorso{transform:rotateX(180deg)}
+.sello{position:fixed;z-index:5;left:50%;top:calc(var(--top) + var(--h)*.6);width:calc(var(--w)*.23);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 4px 5px rgba(50,20,10,.4))}
+.medio{position:absolute;inset:0}
+.medio.a{clip-path:polygon(0 0,54% 0,47% 22%,55% 41%,45% 60%,53% 80%,48% 100%,0 100%)}
+.medio.b{clip-path:polygon(54% 0,100% 0,100% 100%,48% 100%,53% 80%,45% 60%,55% 41%,47% 22%)}
+.medio svg{width:100%;height:100%;display:block}
+.medio i{position:absolute;inset:27% 21% 27% 20%;background:#f3bfae;opacity:.94;-webkit-mask:url(logo-surf.svg) center/contain no-repeat;mask:url(logo-surf.svg) center/contain no-repeat}
+.abrir{z-index:6;border:0;padding:0;background:none;cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}
+.abrir:focus-visible{outline:3px solid #f0cf93;outline-offset:8px}
+.aviso{position:fixed;left:0;right:0;z-index:2;text-align:center;margin:0;pointer-events:none}
+.aviso.t{top:calc(var(--top) - 98px);font:700 clamp(2.3rem,9vw,3.1rem)/1 "Caveat",cursive;color:#f0dcb4}
+.aviso.p{top:calc(var(--top) + var(--h) + 34px);font-size:1rem;color:#cbd8d2}
+@keyframes llegar{from{translate:0 75svh}}
+@keyframes ver{from{opacity:0;translate:0 12px}}
+.pieza,.sello{animation:llegar .95s var(--out) backwards}
+.aviso{animation:ver .5s var(--out) .75s backwards}.aviso.p{animation-delay:1s}
+@media (prefers-reduced-motion:reduce){.pieza,.sello{animation:none}}
+@media (hover:hover) and (pointer:fine){body.cerrada .abrir:hover~.solapa .solapa-giro{transform:rotateX(7deg)}}
+body.cerrada .abrir:active~.sello .medio{scale:.95}
+.medio{transition:scale .14s var(--out)}
+
+main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:26px 16px 30px}
+.carta{position:relative;z-index:2;width:min(100%,500px);color:var(--tinta);transform-origin:50% 0;
+  background:linear-gradient(180deg,transparent 33.1%,rgba(120,95,50,.13) 33.3%,rgba(255,255,255,.5) 33.6%,transparent 35%,transparent 66.4%,rgba(120,95,50,.13) 66.6%,rgba(255,255,255,.5) 66.9%,transparent 68.5%),var(--papel);
+  padding:clamp(24px,7vw,40px) clamp(24px,7.5vw,44px) clamp(26px,7vw,38px);border-radius:5px}
+.marca{display:block;width:104px;height:auto;margin:0 auto 16px}
+.carta p{margin:0 0 .62em;font:500 clamp(1.38rem,5.5vw,1.6rem)/1.2 "Caveat",cursive;text-wrap:pretty}
+.carta .hola{font-weight:700;font-size:clamp(1.9rem,7.6vw,2.3rem);color:var(--verde)}
+.carta .firma{font-weight:700;font-size:clamp(2rem,8vw,2.4rem);line-height:1;color:var(--cuero);margin:1em 0 0}
+.dibujo{position:absolute;right:26px;bottom:26px;width:58px;height:58px;color:var(--verde);opacity:.8}
+.salida{position:relative;z-index:2;text-align:center}
+.boton{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 30px;border-radius:99px;background:var(--crema);color:var(--verde);font-weight:700;font-size:1.08rem;text-decoration:none;transition:transform .16s var(--out),background-color .2s ease}
+.boton svg{width:20px;height:20px;transition:transform .2s var(--out)}
+.boton:active{transform:scale(.97)}
+.boton:focus-visible,.otra:focus-visible{outline:3px solid #f0cf93;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.boton:hover{background:#fff}.boton:hover svg{transform:translateX(4px)}}
+.url{display:block;margin-top:10px;font-size:.88rem;color:#b9c9c2;text-decoration:none;overflow-wrap:anywhere}
+.otra{margin-top:8px;border:0;background:none;color:#b9c9c2;font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;padding:8px;cursor:pointer}
+.cerrada .carta,.cerrada .salida{visibility:hidden}
+.abriendo .salida{opacity:0}
+.abierta .pieza,.abierta .sello,.abierta .aviso{display:none}
+.hoja{position:fixed;z-index:4;width:13px;height:22px;pointer-events:none}
+</style>
+</head>
+<body class="cerrada">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead9b6"/><stop offset="1" stop-color="#dcc79e"/></linearGradient>
+  <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6d4af"/><stop offset="1" stop-color="#d3bc8f"/></linearGradient>
+  <pattern id="forro" width="34" height="40" patternUnits="userSpaceOnUse"><rect width="34" height="40" fill="#2f5449"/><g fill="none" stroke="#a9c3b2" stroke-width="1.1" stroke-linecap="round" opacity=".55"><path d="M9 17V5M9 9c-3 0-4-2-4-4 3 0 4 2 4 4zM9 13c3 0 4-2 4-4-3 0-4 2-4 4z"/><path d="M26 37V25M26 29c-3 0-4-2-4-4 3 0 4 2 4 4zM26 33c3 0 4-2 4-4-3 0-4 2-4 4z"/></g></pattern>
+  <radialGradient id="gl" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#c2463f"/><stop offset=".5" stop-color="#97262a"/><stop offset="1" stop-color="#651317"/></radialGradient>
+  <symbol id="lacre" viewBox="0 0 100 100"><path fill="url(#gl)" d="M50 3c9-1 14 4 22 7s15 7 18 15 1 13 4 21 1 17-4 24-6 14-14 18-13 5-21 8-17 0-25-3-15-6-19-14-4-13-7-21-1-18 4-25 6-14 14-20S41 4 50 3z"/><circle cx="50" cy="50" r="34" fill="none" stroke="#5a1014" stroke-width="2.5" opacity=".55"/><circle cx="50" cy="51.5" r="34" fill="none" stroke="#e08a7a" stroke-width="1" opacity=".5"/></symbol>
+</defs></svg>
+
+<div class="pieza atras"><svg viewBox="0 0 440 290" preserveAspectRatio="none"><rect width="440" height="290" rx="9" fill="url(#forro)"/><rect width="440" height="290" rx="9" fill="#0b1a16" opacity=".28"/></svg></div>
+<p class="aviso t" aria-hidden="true">Tenés una carta</p>
+<p class="aviso p" aria-hidden="true">Tocá el sello para abrirla</p>
+<button class="pieza abrir" type="button" aria-label="Tenés una carta. Abrirla"></button>
+<div class="pieza bolsillo" aria-hidden="true"><svg viewBox="0 0 440 290" preserveAspectRatio="none">
+  <path d="M0 6 218 165 0 290z" fill="#d5be92"/><path d="M440 6 222 165 440 290z" fill="#d0b88b"/>
+  <path d="M0 281Q0 290 9 290H431Q440 290 440 281L236 141Q220 130 204 141Z" fill="url(#gk)"/>
+  <path d="M0 281 204 141Q220 130 236 141L440 281" fill="none" stroke="#a88d5a" stroke-opacity=".5" stroke-width="1.4"/></svg></div>
+<div class="pieza solapa" aria-hidden="true"><div class="solapa-giro">
+  <div class="cara"><svg viewBox="0 0 440 190" preserveAspectRatio="none"><path d="M9 0H431Q440 0 440 8L238 177Q220 191 202 177L0 8Q0 0 9 0Z" fill="#7a6236" opacity=".28" transform="translate(0 5)"/><path d="M9 0H431Q440 0 440 8L238 177Q220 191 202 177L0 8Q0 0 9 0Z" fill="url(#gd)"/></svg></div>
+  <div class="cara dorso"><svg viewBox="0 0 440 190" preserveAspectRatio="none"><g transform="matrix(1 0 0 -1 0 190)"><path d="M0 0H440V8L238 177Q220 191 202 177L0 8Z" fill="#dcc79e"/><path d="M20 0H420L234 163Q220 174 206 163Z" fill="url(#forro)"/></g></svg></div>
+</div></div>
+<div class="sello" aria-hidden="true"><div class="medio a"><svg><use href="#lacre"/></svg><i></i></div><div class="medio b"><svg><use href="#lacre"/></svg><i></i></div></div>
+
+<main>
+  <article class="carta" id="carta"><img class="marca" src="logo-surf.svg" alt="Surf" width="737" height="467"><div id="texto"></div><svg class="dibujo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="17" rx="10" ry="2.6"/><path d="M14 17.4c-3.6 3-5.6 7.4-5.6 12.2 0 7.4 6.8 12.9 15.6 12.9s15.6-5.5 15.6-12.9c0-4.8-2-9.2-5.6-12.2"/><path d="M18 42 17.2 44.2h13.6L30 42"/><path d="M21.5 24.5 29.8 6.2c.5-1.1 1.4-1.7 2.6-1.7H37"/></svg></article>
+  <div class="salida" id="salida">
+    <a class="boton" id="boton" target="_top"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="url" id="url" target="_top"></a>
+    <button class="otra" id="otra" type="button">Volver a abrir la carta</button>
+  </div>
+</main>
+
+<script>
+(async () => {
+let CARTA;
+try {
+  const b = (t) => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), (x) => x.charCodeAt(0));
+  const d = b(DATOS), k = await crypto.subtle.importKey("raw", b(location.hash.slice(1)), "AES-GCM", false, ["decrypt"]);
+  CARTA = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: d.slice(0, 12) }, k, d.slice(12))));
+} catch {
+  document.querySelector(".aviso.p").textContent = "Para abrirla necesitás el link completo";
+  return;
+}
+const $=(s)=>document.querySelector(s), OUT='cubic-bezier(.23,1,.32,1)', INOUT='cubic-bezier(.77,0,.175,1)';
+const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const carta=$('#carta'), salida=$('#salida'), cuerpo=document.body;
+
+/* texto: cada palabra en su span, para que aparezca como escrita */
+const linea=(t,clase)=>{const p=document.createElement('p'); if(clase)p.className=clase;
+  t.split(' ').forEach((w,i)=>{if(i)p.append(' ');const s=document.createElement('span');s.textContent=w;p.append(s)}); $('#texto').append(p)};
+linea(CARTA.saludo,'hola');
+CARTA.mensaje.forEach((m)=>linea(m));
+linea(CARTA.firma,'firma');
+$('#boton span').textContent=CARTA.boton;
+$('#boton').href=$('#url').href=CARTA.link;
+$('#url').textContent=CARTA.link.replace(/^https?:\/\//,'');
+carta.inert=salida.inert=true;
+
+const mover=(el,k,o)=>{const a=el.animate(k,{fill:'forwards',easing:OUT,...o});return a.finished};
+const palabras=()=>[...document.querySelectorAll('#texto span')];
+
+function terminar(){
+  cuerpo.className='abierta'; carta.inert=salida.inert=false;
+  carta.tabIndex=-1; carta.focus({preventScroll:true});
+}
+function escribir(){
+  const ps=palabras(); let t=0;
+  const as=ps.map((s)=>{const a=s.animate([{opacity:0},{opacity:1}],{duration:260,delay:t,easing:OUT,fill:'backwards'});
+    t+=/[.,:!]$/.test(s.textContent)?120:36; return a});
+  const b=salida.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:500,delay:t+150,easing:OUT,fill:'backwards'});
+  /* si no quiere esperar, un toque en la carta muestra todo */
+  carta.addEventListener('click',()=>[...as,b].forEach((a)=>a.finish()),{once:true});
+}
+function hojas(x,y){
+  for(let i=0;i<14;i++){
+    const h=document.createElementNS('http://www.w3.org/2000/svg','svg'); h.setAttribute('viewBox','0 0 13 22'); h.setAttribute('class','hoja');
+    h.innerHTML=`<path d="M6.5 21C-1 14 1 5 6.5 1 12 5 14 14 6.5 21z" fill="${['#8fb39c','#f0dcb4','#d9ab55'][i%3]}"/>`;
+    h.style.left=x+'px'; h.style.top=y+'px'; document.body.append(h);
+    const a=(-90+(i-6.5)*11)*Math.PI/180, d=130+((i*47)%90), g=(i*77)%360;
+    h.animate([{transform:`rotate(${g}deg) scale(.6)`,opacity:0},{opacity:1,offset:.15},
+      {transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${g+130}deg)`,opacity:1,offset:.5},
+      {transform:`translate(${Math.cos(a)*d*1.25}px,${Math.sin(a)*d+150}px) rotate(${g+300}deg)`,opacity:0}],{duration:1900+i*40,easing:OUT}).finished.then(()=>h.remove());
+  }
+}
+async function abrir(){
+  if(!cuerpo.classList.contains('cerrada')||cuerpo.dataset.va) return; cuerpo.dataset.va=1;
+  scrollTo(0,0); await document.fonts.ready;
+  if(calma){ terminar(); mover(carta,[{opacity:0},{opacity:1}],{duration:250}); mover(salida,[{opacity:0},{opacity:1}],{duration:250}); return }
+  document.getAnimations().forEach((a)=>a.finish()); /* si tocó antes de que el sobre termine de llegar */
+  const E=$('.atras').getBoundingClientRect(), L=carta.getBoundingClientRect();
+  document.querySelectorAll('.aviso').forEach((a)=>mover(a,[{opacity:1},{opacity:0}],{duration:250}));
+  /* 1. se quiebra el sello */
+  mover($('.medio.a'),[{transform:'none',opacity:1},{transform:'translate(-26%,34%) rotate(-24deg)',opacity:0}],{duration:520});
+  mover($('.medio.b'),[{transform:'none',opacity:1},{transform:'translate(28%,40%) rotate(20deg)',opacity:0}],{duration:520});
+  await mover($('.sello'),[{opacity:1},{opacity:1}],{duration:230});
+  /* 2. se levanta la solapa; a mitad de giro pasa detrás de la carta */
+  const giro=mover($('.solapa-giro'),[{transform:'rotateX(0deg)'},{transform:'rotateX(180deg)'}],{duration:760,easing:INOUT});
+  mover($('.solapa'),[{zIndex:4},{zIndex:4,offset:.5},{zIndex:1,offset:.501},{zIndex:1}],{duration:760,easing:INOUT});
+  /* la carta espera doblada adentro del sobre */
+  const s=E.width*.9/L.width, alto=E.height*.86/s, corte=Math.max(0,L.height-alto), dx=E.left+E.width/2-(L.left+L.width/2), dy=E.top+E.height*.07-L.top;
+  const T=(y)=>`translate(${dx}px,${dy+y}px) scale(${s})`, C=(c)=>`inset(0 0 ${c}px 0 round 5px)`;
+  carta.style.transform=T(0); carta.style.clipPath=C(corte);
+  palabras().forEach((p)=>{p.style.opacity=0});
+  cuerpo.classList.replace('cerrada','abriendo');
+  await giro;
+  /* 3. sale del sobre */
+  const sube=-E.height*.92;
+  hojas(E.left+E.width/2,E.top+E.height*.2);
+  await mover(carta,[{transform:T(0)},{transform:T(sube)}],{duration:820,easing:INOUT});
+  /* 4. el sobre cae y la carta se despliega */
+  carta.style.zIndex=5;
+  ['.atras','.bolsillo','.solapa'].forEach((q)=>mover($(q),[{transform:'none'},{transform:'translateY(105svh)'}],{duration:850,easing:INOUT}));
+  await mover(carta,[{transform:T(sube),clipPath:C(corte)},{transform:'translate(0,0) scale(1)',clipPath:C(0)}],{duration:900,easing:INOUT});
+  carta.getAnimations().forEach((a)=>a.cancel()); carta.style.cssText='';
+  palabras().forEach((p)=>{p.style.opacity=''});
+  escribir(); terminar();
+}
+$('.abrir').addEventListener('click',abrir);
+$('#otra').addEventListener('click',()=>location.reload());
+})();
+</script>
+</body>
+</html>
